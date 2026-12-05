@@ -4,7 +4,7 @@
 
 API REST para gerenciamento de chamados de suporte técnico, desenvolvida com **Node.js, Express e MySQL**.
 
-> **Projeto de estudos.** Desenvolvido por [Seu nome], estudante de Técnico em Informática, para praticar desenvolvimento Back-end: API REST, arquitetura em camadas, banco de dados relacional e testes automatizados.
+> **Projeto de estudos.** Desenvolvido por Nathan David, estudante de Técnico em Informática, para praticar desenvolvimento Back-end: API REST, arquitetura em camadas, banco de dados relacional e testes automatizados.
 
 ## Funcionalidades
 
