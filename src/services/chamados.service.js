@@ -1,4 +1,4 @@
-const {PRIORIDADES_VALIDAS, CATEGORIAS_VALIDAS, STATUS_VALIDOS} = require("../constants/chamados.constants");
+const pool = require("../database");
 const {validarCriacaoChamado, validarAtualizacaoChamado} = require("../validators/chamados.validator");
 const AppError = require("../errors/AppError");
 async function criarChamadoService(dados){
@@ -32,8 +32,6 @@ async function deletarChamadoService(id){
     }
     return chamado;
 }
-module.exports = {criarChamadoService, atualizarChamadoService, deletarChamadoService, buscarTodosChamados, buscarChamadoPorIdService};
-const pool = require("../database");
 async function buscarTodosChamados(filtros) {
     const {status, categoria, prioridade, pagina, limite} = filtros;
     const condicoes = [];
@@ -76,3 +74,4 @@ async function buscarChamadoPorIdService(id) {
     );
     return linhas[0];
 }
+module.exports = {criarChamadoService, atualizarChamadoService, deletarChamadoService, buscarTodosChamados, buscarChamadoPorIdService};

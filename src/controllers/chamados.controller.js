@@ -1,28 +1,10 @@
-const {PRIORIDADES_VALIDAS, CATEGORIAS_VALIDAS, STATUS_VALIDOS} = require("../constants/chamados.constants");
-const AppError = require("../errors/AppError");
+const {validarFiltrosChamados} = require("../validators/chamados.validator");
 const {criarChamadoService, atualizarChamadoService, deletarChamadoService, buscarTodosChamados, buscarChamadoPorIdService} = require("../services/chamados.service")
 async function listarChamados(req, res, next) {
     try {
-        const {status, categoria, prioridade, pagina, limite} = req.query;
-        const paginaNum = pagina === undefined ? 1 : Number(pagina);
-        const limiteNum = limite === undefined ? 10 : Number(limite);
-        if (!Number.isSafeInteger(paginaNum) || paginaNum < 1) {
-            return res.status(400).json({mensagem: "Página inválida"});
-        }
-        if (!Number.isSafeInteger(limiteNum) || limiteNum < 1 || limiteNum > 100) {
-            return res.status(400).json({mensagem: "Limite inválido. Informe um inteiro entre 1 e 100."});
-        }
-        if (status && !STATUS_VALIDOS.includes(status)) {
-            return res.status(400).json({mensagem: "Status inválido"});
-        }
-        if (categoria && !CATEGORIAS_VALIDAS.includes(categoria)) {
-            return res.status(400).json({mensagem: "Categoria inválida"});
-        }
-        if (prioridade && !PRIORIDADES_VALIDAS.includes(prioridade)) {
-            return res.status(400).json({mensagem: "Prioridade inválida"});
-        }
-        const { chamados, totalChamados } = await buscarTodosChamados({ status, categoria, prioridade, pagina: paginaNum, limite: limiteNum
-        });
+        const filtros = validarFiltrosChamados(req.query);
+        const { chamados, totalChamados } = await buscarTodosChamados(filtros);
+        const {pagina: paginaNum, limite: limiteNum} = filtros;
         const totalPaginas = Math.ceil(totalChamados / limiteNum);
         if (paginaNum > totalPaginas && totalChamados > 0) {
             return res.status(400).json({mensagem: "Página inválida"});

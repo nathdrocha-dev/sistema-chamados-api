@@ -44,4 +44,31 @@ function validarAtualizacaoChamado(dados) {
     }
     return { status };
 }
-module.exports = {validarCriacaoChamado, validarAtualizacaoChamado};
+function validarFiltrosChamados(filtros) {
+    const {status, categoria, prioridade, pagina, limite} = filtros;
+    const paginaNum = pagina === undefined ? 1 : Number(pagina);
+    const limiteNum = limite === undefined ? 10 : Number(limite);
+    if (!Number.isSafeInteger(paginaNum) || paginaNum < 1) {
+        throw new AppError("Página inválida", 400);
+    }
+    if (!Number.isSafeInteger(limiteNum) || limiteNum < 1 || limiteNum > 100) {
+        throw new AppError("Limite inválido. Informe um inteiro entre 1 e 100.", 400);
+    }
+    if (status && !STATUS_VALIDOS.includes(status)) {
+        throw new AppError("Status inválido", 400);
+    }
+    if (categoria && !CATEGORIAS_VALIDAS.includes(categoria)) {
+        throw new AppError("Categoria inválida", 400);
+    }
+    if (prioridade && !PRIORIDADES_VALIDAS.includes(prioridade)) {
+        throw new AppError("Prioridade inválida", 400);
+    }
+    return {
+        status,
+        categoria,
+        prioridade,
+        pagina: paginaNum,
+        limite: limiteNum
+    };
+}
+module.exports = {validarCriacaoChamado, validarAtualizacaoChamado, validarFiltrosChamados};

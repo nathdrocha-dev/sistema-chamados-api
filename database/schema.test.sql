@@ -26,7 +26,14 @@ CREATE TABLE IF NOT EXISTS chamados (
         'Em andamento',
         'Finalizado'
     ) NOT NULL DEFAULT 'Aberto',
-    PRIMARY KEY (id)
+    created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+
+    PRIMARY KEY (id),
+    KEY idx_chamados_status (status),
+    KEY idx_chamados_categoria (categoria),
+    KEY idx_chamados_prioridade (prioridade),
+    KEY idx_chamados_status_categoria_prioridade (status, categoria, prioridade)
 ) ENGINE=InnoDB
 DEFAULT CHARSET=utf8mb4
 COLLATE=utf8mb4_0900_ai_ci;

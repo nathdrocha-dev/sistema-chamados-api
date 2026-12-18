@@ -1,6 +1,7 @@
 const {
     validarCriacaoChamado,
-    validarAtualizacaoChamado
+    validarAtualizacaoChamado,
+    validarFiltrosChamados
 } = require("../src/validators/chamados.validator");
 
 const AppError = require("../src/errors/AppError");
@@ -126,6 +127,51 @@ describe("Validator de atualização de chamados", () => {
     test("Deve rejeitar objeto sem status", () => {
         expect(() => validarAtualizacaoChamado({}))
             .toThrow(AppError);
+    });
+
+});
+
+describe("Validator de filtros de chamados", () => {
+
+    test("Deve aplicar os valores padrão de paginação", () => {
+        const resultado = validarFiltrosChamados({});
+
+        expect(resultado).toEqual({
+            status: undefined,
+            categoria: undefined,
+            prioridade: undefined,
+            pagina: 1,
+            limite: 10
+        });
+    });
+
+    test("Deve converter paginação válida para números", () => {
+        const resultado = validarFiltrosChamados({
+            status: "Aberto",
+            categoria: "Hardware",
+            prioridade: "Alta",
+            pagina: "2",
+            limite: "20"
+        });
+
+        expect(resultado).toEqual({
+            status: "Aberto",
+            categoria: "Hardware",
+            prioridade: "Alta",
+            pagina: 2,
+            limite: 20
+        });
+    });
+
+    test.each([
+        [{pagina: "0"}, "Página inválida"],
+        [{limite: "101"}, "Limite inválido. Informe um inteiro entre 1 e 100."],
+        [{status: "Cancelado"}, "Status inválido"],
+        [{categoria: "Financeiro"}, "Categoria inválida"],
+        [{prioridade: "Urgente"}, "Prioridade inválida"]
+    ])("Deve rejeitar filtros inválidos", (filtros, mensagem) => {
+        expect(() => validarFiltrosChamados(filtros))
+            .toThrow(mensagem);
     });
 
 });
